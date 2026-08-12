@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NeauraBuild AWS DevOps</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0b1120;
+            color: #e5e7eb;
+            min-height: 100vh;
+        }
+
+        .header {
+            height: 64px;
+            background: #111827;
+            border-bottom: 1px solid #263244;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 28px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .aws-icon {
+            width: 34px;
+            height: 34px;
+            background: #ff9900;
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #111827;
+            font-weight: bold;
+        }
+
+        .connection {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #9ca3af;
+        }
+
+        .dot {
+            width: 9px;
+            height: 9px;
+            background: #22c55e;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #22c55e;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 270px 1fr;
+            min-height: calc(100vh - 64px);
+        }
+
+        .sidebar {
+            background: #0f172a;
+            border-right: 1px solid #263244;
+            padding: 24px 18px;
+        }
+
+        .section-title {
+            color: #64748b;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .health-card {
+            background: #172033;
+            border: 1px solid #293548;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 18px;
+        }
+
+        .health-status {
+            font-size: 25px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .status-medium {
+            color: #f59e0b;
+        }
+
+        .health-subtitle {
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        .metric {
+            background: #111827;
+            border: 1px solid #263244;
+            border-radius: 9px;
+            padding: 14px;
+            margin-bottom: 10px;
+        }
+
+        .metric-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 7px;
+        }
+
+        .metric-name {
+            color: #cbd5e1;
+            font-size: 13px;
+        }
+
+        .metric-value {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .green {
+            color: #22c55e;
+        }
+
+        .yellow {
+            color: #f59e0b;
+        }
+
+        .red {
+            color: #ef4444;
+        }
+
+        .region {
+            margin-top: 20px;
+            padding: 12px;
+            background: #111827;
+            border-radius: 8px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        .main {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .page-description {
+            color: #94a3b8;
+            margin-bottom: 26px;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .summary-card {
+            background: #111827;
+            border: 1px solid #263244;
+            border-radius: 10px;
+            padding: 18px;
+        }
+
+        .summary-card h3 {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-bottom: 10px;
+        }
+
+        .summary-number {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .chat-container {
+            flex: 1;
+            background: #111827;
+            border: 1px solid #263244;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            min-height: 520px;
+        }
+
+        .chat-header {
+            padding: 18px 20px;
+            border-bottom: 1px solid #263244;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-title {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .ai-badge {
+            background: #172554;
+            color: #60a5fa;
+            border: 1px solid #1e40af;
+            border-radius: 20px;
+            padding: 5px 10px;
+            font-size: 11px;
+        }
+
+        .messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .welcome {
+            text-align: center;
+            margin-top: 80px;
+            color: #64748b;
+        }
+
+        .welcome h2 {
+            color: #cbd5e1;
+            margin-bottom: 10px;
+        }
+
+        .message {
+            margin-bottom: 18px;
+            max-width: 90%;
+        }
+
+        .message.user {
+            margin-left: auto;
+        }
+
+        .message-label {
+            font-size: 11px;
+            color: #64748b;
+            margin-bottom: 5px;
+        }
+
+        .message-content {
+            padding: 13px 15px;
+            border-radius: 9px;
+            line-height: 1.55;
+            white-space: pre-wrap;
+        }
+
+        .user .message-content {
+            background: #1d4ed8;
+            color: white;
+        }
+
+        .assistant .message-content {
+            background: #172033;
+            border: 1px solid #293548;
+        }
+
+        .error {
+            color: #fca5a5;
+            border-color: #7f1d1d !important;
+            background: #2a1115 !important;
+        }
+
+        .input-area {
+            border-top: 1px solid #263244;
+            padding: 16px;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        #prompt {
+            flex: 1;
+            background: #0b1120;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            color: white;
+            padding: 14px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        #prompt:focus {
+            border-color: #3b82f6;
+        }
+
+        #send {
+            background: #ff9900;
+            color: #111827;
+            border: none;
+            border-radius: 8px;
+            padding: 0 22px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #send:hover {
+            background: #ffad32;
+        }
+
+        #send:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .hint {
+            margin-top: 9px;
+            color: #64748b;
+            font-size: 11px;
+        }
+
+        .loading {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #93c5fd;
+        }
+
+        @media (max-width: 900px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                display: none;
+            }
+
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .main {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="logo">
+        <div class="aws-icon">AWS</div>
+        <span>NeauraBuild AI DevOps</span>
+    </div>
+
+    <div class="connection">
+        <span class="dot"></span>
+        AWS MCP Connected
+    </div>
+
+</header>
+
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="section-title">
+            AWS Environment
+        </div>
+
+        <div class="health-card">
+
+            <div class="health-status status-medium">
+                MEDIUM
+            </div>
+
+            <div class="health-subtitle">
+                Current infrastructure health
+            </div>
+
+        </div>
+
+
+        <div class="section-title">
+            Infrastructure
+        </div>
+
+        <div class="metric">
+
+            <div class="metric-header">
+                <span class="metric-name">EC2 Instances</span>
+                <span class="green">●</span>
+            </div>
+
+            <div class="metric-value">
+                2
+            </div>
+
+        </div>
+
+
+        <div class="metric">
+
+            <div class="metric-header">
+                <span class="metric-name">CloudWatch Alarms</span>
+                <span class="yellow">●</span>
+            </div>
+
+            <div class="metric-value">
+                0
+            </div>
+
+        </div>
+
+
+        <div class="metric">
+
+            <div class="metric-header">
+                <span class="metric-name">Security</span>
+                <span class="red">●</span>
+            </div>
+
+            <div class="metric-value red">
+                HIGH
+            </div>
+
+        </div>
+
+
+        <div class="metric">
+
+            <div class="metric-header">
+                <span class="metric-name">7-Day Cost</span>
+                <span class="green">●</span>
+            </div>
+
+            <div class="metric-value">
+                $0.00
+            </div>
+
+        </div>
+
+
+        <div class="region">
+            <strong>Region</strong><br>
+            Asia Pacific (Mumbai)<br>
+            <span>ap-south-1</span>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+        <h1 class="page-title">
+            AWS Infrastructure Intelligence
+        </h1>
+
+        <p class="page-description">
+            Ask questions about your AWS infrastructure using natural language.
+        </p>
+
+
+        <!-- SUMMARY -->
+
+        <div class="dashboard">
+
+            <div class="summary-card">
+                <h3>COMPUTE</h3>
+                <div class="summary-number green">
+                    2 Running
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <h3>MONITORING</h3>
+                <div class="summary-number yellow">
+                    0 Alarms
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <h3>REGION</h3>
+                <div class="summary-number">
+                    Mumbai
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- CHAT -->
+
+        <section class="chat-container">
+
+            <div class="chat-header">
+
+                <div class="chat-title">
+                    AI DevOps Assistant
+                </div>
+
+                <div class="ai-badge">
+                    Claude + AWS MCP
+                </div>
+
+            </div>
+
+
+            <div id="messages" class="messages">
+
+                <div class="welcome">
+
+                    <h2>
+                        AWS DevOps Assistant
+                    </h2>
+
+                    <p>
+                        Ask me anything about your AWS infrastructure.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="input-area">
+
+                <div class="input-row">
+
+                    <input
+                        id="prompt"
+                        type="text"
+                        placeholder="Ask: Perform a complete AWS health check..."
+                        autocomplete="off"
+                    >
+
+                    <button id="send">
+                        Send
+                    </button>
+
+                </div>
+
+                <div class="hint">
+                    Read-only AWS access • MCP-powered infrastructure analysis
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script>
+
+const API_URL = "http://127.0.0.1:8000/api/chat";
+
+const promptInput = document.getElementById("prompt");
+const sendButton = document.getElementById("send");
+const messages = document.getElementById("messages");
+
+
+function addMessage(type, content, error = false) {
+
+    const welcome = document.querySelector(".welcome");
+
+    if (welcome) {
+        welcome.remove();
+    }
+
+    const message = document.createElement("div");
+
+    message.className = `message ${type}`;
+
+    const label = document.createElement("div");
+
+    label.className = "message-label";
+
+    label.textContent =
+        type === "user"
+            ? "YOU"
+            : "NEAURABUILD AI";
+
+    const body = document.createElement("div");
+
+    body.className = "message-content";
+
+    if (error) {
+        body.classList.add("error");
+    }
+
+    body.textContent = content;
+
+    message.appendChild(label);
+    message.appendChild(body);
+
+    messages.appendChild(message);
+
+    messages.scrollTop = messages.scrollHeight;
+
+    return message;
+}
+
+
+async function sendMessage() {
+
+    const prompt = promptInput.value.trim();
+
+    if (!prompt) {
+        return;
+    }
+
+    addMessage("user", prompt);
+
+    promptInput.value = "";
+
+    sendButton.disabled = true;
+
+    const loadingMessage = addMessage(
+        "assistant",
+        "Analyzing AWS infrastructure..."
+    );
+
+    try {
+
+        const response = await fetch(API_URL, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                message: prompt
+            })
+
+        });
+
+
+        const data = await response.json();
+
+        loadingMessage.remove();
+
+
+        if (data.success) {
+
+            addMessage(
+                "assistant",
+                data.answer
+            );
+
+        } else {
+
+            addMessage(
+                "assistant",
+                "AI service error:\n\n" + data.error,
+                true
+            );
+
+        }
+
+    } catch (error) {
+
+        loadingMessage.remove();
+
+        addMessage(
+            "assistant",
+            "Unable to connect to the DevOps backend.\n\n" +
+            "Make sure FastAPI is running on port 8000.",
+            true
+        );
+
+    } finally {
+
+        sendButton.disabled = false;
+
+        promptInput.focus();
+
+    }
+}
+
+
+sendButton.addEventListener(
+    "click",
+    sendMessage
+);
+
+
+promptInput.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (event.key === "Enter") {
+            sendMessage();
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>
