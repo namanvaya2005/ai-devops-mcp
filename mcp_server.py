@@ -1,3 +1,4 @@
+import os
 from mcp.server.fastmcp import FastMCP
 import boto3
 from datetime import datetime, timedelta, timezone
@@ -17,21 +18,32 @@ mcp = FastMCP("NeauraBuild AWS MCP")
 import os
 
 AWS_PROFILE = os.getenv("AWS_PROFILE")
-AWS_REGION = os.getenv("AWS_DEFAULT_REGION", "ap-south-1")
+AWS_REGION = (
+    os.getenv("AWS_REGION")
+    or os.getenv("AWS_DEFAULT_REGION")
+    or "ap-south-1"
+)
 
 session_kwargs = {
     "region_name": AWS_REGION
 }
 
+# Local development:
+# Use the AWS CLI profile if one is configured.
+#
+# Render/production:
+# AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY are provided
+# as environment variables, so boto3 will automatically
+# use them when no profile is specified.
 if AWS_PROFILE:
     session_kwargs["profile_name"] = AWS_PROFILE
 
 session = boto3.Session(**session_kwargs)
+
 ec2 = session.client("ec2")
 cloudwatch = session.client("cloudwatch")
 cloudtrail = session.client("cloudtrail")
 ce = session.client("ce", region_name="us-east-1")
-
 
 # ============================================================
 # TOOL 1 — LIST EC2 INSTANCES
