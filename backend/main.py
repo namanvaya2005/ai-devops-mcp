@@ -22,10 +22,7 @@ from langchain.agents import create_agent
 
 load_dotenv()
 
-AWS_PROFILE = os.getenv(
-    "AWS_PROFILE",
-    "neaura-mcp"
-)
+AWS_PROFILE = os.getenv("AWS_PROFILE")
 
 AWS_REGION = os.getenv(
     "AWS_DEFAULT_REGION",
@@ -80,28 +77,36 @@ class ChatRequest(BaseModel):
 # MCP CLIENT
 # ============================================================
 
+# MCP subprocess environment
+#
+# LOCAL:
+#   If AWS_PROFILE is set, use the local AWS CLI profile.
+#
+# RENDER / PRODUCTION:
+#   Do not use an AWS CLI profile. Boto3 will use the AWS
+#   credentials supplied through environment variables.
+mcp_env = os.environ.copy()
+
+IS_RENDER = bool(os.getenv("RENDER"))
+
+if AWS_PROFILE and not IS_RENDER:
+    mcp_env["AWS_PROFILE"] = AWS_PROFILE
+else:
+    mcp_env.pop("AWS_PROFILE", None)
+
+mcp_env["AWS_DEFAULT_REGION"] = AWS_REGION
+
+
 client = MultiServerMCPClient(
     {
         "aws": {
-
             "transport": "stdio",
-
             "command": sys.executable,
-
             "args": [
                 "-u",
                 "mcp_server.py"
             ],
-
-            "env": {
-                **os.environ,
-
-                "AWS_PROFILE":
-                    AWS_PROFILE,
-
-                "AWS_DEFAULT_REGION":
-                    AWS_REGION
-            }
+            "env": mcp_env
         }
     }
 )
