@@ -1,570 +1,1232 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>NeauraBuild AWS DevOps</title>
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        NeauraBuild AI DevOps
+    </title>
 
     <style>
+
         * {
             box-sizing: border-box;
-            margin: 0;
-            padding: 0;
         }
 
         body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #0b1120;
-            color: #e5e7eb;
-            min-height: 100vh;
+
+            margin: 0;
+
+            font-family:
+                Inter,
+                ui-sans-serif,
+                system-ui,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                sans-serif;
+
+            background: #f5f7fb;
+
+            color: #172033;
         }
+
+        /* =====================================================
+           APP
+        ===================================================== */
+
+        .app {
+
+            min-height: 100vh;
+
+            display: flex;
+
+            flex-direction: column;
+        }
+
+        /* =====================================================
+           HEADER
+        ===================================================== */
 
         .header {
-            height: 64px;
-            background: #111827;
-            border-bottom: 1px solid #263244;
+
+            height: 70px;
+
+            background: white;
+
+            border-bottom: 1px solid #e5e7eb;
+
             display: flex;
+
             align-items: center;
+
             justify-content: space-between;
-            padding: 0 28px;
+
+            padding: 0 30px;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 10;
         }
 
-        .logo {
+        .brand {
+
             display: flex;
+
             align-items: center;
+
             gap: 12px;
-            font-size: 19px;
-            font-weight: bold;
         }
 
-        .aws-icon {
-            width: 34px;
-            height: 34px;
-            background: #ff9900;
-            border-radius: 7px;
+        .brand-logo {
+
+            width: 38px;
+
+            height: 38px;
+
+            border-radius: 10px;
+
+            background: #111827;
+
+            color: white;
+
             display: flex;
+
             align-items: center;
+
             justify-content: center;
-            color: #111827;
-            font-weight: bold;
-        }
 
-        .connection {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 13px;
-            color: #9ca3af;
-        }
+            font-weight: 800;
 
-        .dot {
-            width: 9px;
-            height: 9px;
-            background: #22c55e;
-            border-radius: 50%;
-            box-shadow: 0 0 8px #22c55e;
-        }
-
-        .layout {
-            display: grid;
-            grid-template-columns: 270px 1fr;
-            min-height: calc(100vh - 64px);
-        }
-
-        .sidebar {
-            background: #0f172a;
-            border-right: 1px solid #263244;
-            padding: 24px 18px;
-        }
-
-        .section-title {
-            color: #64748b;
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 12px;
-        }
-
-        .health-card {
-            background: #172033;
-            border: 1px solid #293548;
-            border-radius: 10px;
-            padding: 18px;
-            margin-bottom: 18px;
-        }
-
-        .health-status {
-            font-size: 25px;
-            font-weight: bold;
-            margin-bottom: 5px;
-        }
-
-        .status-medium {
-            color: #f59e0b;
-        }
-
-        .health-subtitle {
-            color: #94a3b8;
-            font-size: 12px;
-        }
-
-        .metric {
-            background: #111827;
-            border: 1px solid #263244;
-            border-radius: 9px;
-            padding: 14px;
-            margin-bottom: 10px;
-        }
-
-        .metric-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 7px;
-        }
-
-        .metric-name {
-            color: #cbd5e1;
-            font-size: 13px;
-        }
-
-        .metric-value {
-            font-size: 20px;
-            font-weight: bold;
-        }
-
-        .green {
-            color: #22c55e;
-        }
-
-        .yellow {
-            color: #f59e0b;
-        }
-
-        .red {
-            color: #ef4444;
-        }
-
-        .region {
-            margin-top: 20px;
-            padding: 12px;
-            background: #111827;
-            border-radius: 8px;
-            color: #94a3b8;
-            font-size: 12px;
-        }
-
-        .main {
-            padding: 30px;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .page-title {
-            font-size: 28px;
-            font-weight: 700;
-            margin-bottom: 6px;
-        }
-
-        .page-description {
-            color: #94a3b8;
-            margin-bottom: 26px;
-        }
-
-        .dashboard {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 15px;
-            margin-bottom: 22px;
-        }
-
-        .summary-card {
-            background: #111827;
-            border: 1px solid #263244;
-            border-radius: 10px;
-            padding: 18px;
-        }
-
-        .summary-card h3 {
-            font-size: 13px;
-            color: #94a3b8;
-            margin-bottom: 10px;
-        }
-
-        .summary-number {
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        .chat-container {
-            flex: 1;
-            background: #111827;
-            border: 1px solid #263244;
-            border-radius: 12px;
-            display: flex;
-            flex-direction: column;
-            min-height: 520px;
-        }
-
-        .chat-header {
-            padding: 18px 20px;
-            border-bottom: 1px solid #263244;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .chat-title {
-            font-weight: bold;
             font-size: 16px;
         }
 
-        .ai-badge {
-            background: #172554;
-            color: #60a5fa;
-            border: 1px solid #1e40af;
-            border-radius: 20px;
-            padding: 5px 10px;
-            font-size: 11px;
+        .brand-name {
+
+            font-weight: 750;
+
+            font-size: 17px;
         }
 
-        .messages {
+        .brand-subtitle {
+
+            color: #6b7280;
+
+            font-size: 12px;
+
+            margin-top: 2px;
+        }
+
+        .connection {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            font-size: 13px;
+
+            color: #4b5563;
+        }
+
+        .connection-dot {
+
+            width: 8px;
+
+            height: 8px;
+
+            border-radius: 50%;
+
+            background: #22c55e;
+        }
+
+        .connection-dot.offline {
+
+            background: #ef4444;
+        }
+
+        /* =====================================================
+           CHAT AREA
+        ===================================================== */
+
+        .chat-container {
+
+            width: min(1000px, 94%);
+
+            margin: 0 auto;
+
             flex: 1;
-            padding: 20px;
-            overflow-y: auto;
+
+            padding: 35px 0 150px;
         }
 
         .welcome {
+
             text-align: center;
-            margin-top: 80px;
-            color: #64748b;
+
+            margin: 70px auto 45px;
+
+            max-width: 700px;
         }
 
-        .welcome h2 {
-            color: #cbd5e1;
-            margin-bottom: 10px;
+        .welcome h1 {
+
+            font-size: 34px;
+
+            margin: 0 0 12px;
+
+            letter-spacing: -1px;
         }
+
+        .welcome p {
+
+            color: #6b7280;
+
+            font-size: 15px;
+
+            line-height: 1.6;
+        }
+
+        .examples {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 10px;
+
+            flex-wrap: wrap;
+
+            margin-top: 22px;
+        }
+
+        .example {
+
+            border: 1px solid #e5e7eb;
+
+            background: white;
+
+            padding: 10px 14px;
+
+            border-radius: 10px;
+
+            color: #4b5563;
+
+            font-size: 13px;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        .example:hover {
+
+            border-color: #9ca3af;
+
+            background: #f9fafb;
+        }
+
+        /* =====================================================
+           MESSAGE
+        ===================================================== */
 
         .message {
-            margin-bottom: 18px;
-            max-width: 90%;
+
+            display: flex;
+
+            margin-bottom: 25px;
         }
 
         .message.user {
-            margin-left: auto;
+
+            justify-content: flex-end;
         }
 
-        .message-label {
-            font-size: 11px;
-            color: #64748b;
-            margin-bottom: 5px;
+        .message.ai {
+
+            justify-content: flex-start;
         }
 
         .message-content {
-            padding: 13px 15px;
-            border-radius: 9px;
+
+            max-width: 82%;
+        }
+
+        .message.user .message-content {
+
+            background: #111827;
+
+            color: white;
+
+            padding: 14px 17px;
+
+            border-radius:
+                16px
+                16px
+                4px
+                16px;
+
             line-height: 1.55;
-            white-space: pre-wrap;
-        }
 
-        .user .message-content {
-            background: #1d4ed8;
-            color: white;
-        }
-
-        .assistant .message-content {
-            background: #172033;
-            border: 1px solid #293548;
-        }
-
-        .error {
-            color: #fca5a5;
-            border-color: #7f1d1d !important;
-            background: #2a1115 !important;
-        }
-
-        .input-area {
-            border-top: 1px solid #263244;
-            padding: 16px;
-        }
-
-        .input-row {
-            display: flex;
-            gap: 10px;
-        }
-
-        #prompt {
-            flex: 1;
-            background: #0b1120;
-            border: 1px solid #334155;
-            border-radius: 8px;
-            color: white;
-            padding: 14px;
-            outline: none;
             font-size: 14px;
         }
 
-        #prompt:focus {
-            border-color: #3b82f6;
+        .message.ai .message-content {
+
+            width: 100%;
+
+            background: white;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 16px;
+
+            padding: 20px;
+
+            box-shadow:
+                0 2px 8px rgba(
+                    15,
+                    23,
+                    42,
+                    0.04
+                );
         }
 
-        #send {
-            background: #ff9900;
-            color: #111827;
-            border: none;
-            border-radius: 8px;
-            padding: 0 22px;
-            font-weight: bold;
-            cursor: pointer;
+        .ai-label {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            color: #374151;
+
+            margin-bottom: 12px;
         }
 
-        #send:hover {
-            background: #ffad32;
-        }
+        .ai-icon {
 
-        #send:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
+            width: 25px;
 
-        .hint {
-            margin-top: 9px;
-            color: #64748b;
+            height: 25px;
+
+            border-radius: 7px;
+
+            background: #111827;
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
             font-size: 11px;
         }
 
-        .loading {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            color: #93c5fd;
+        .answer {
+
+            white-space: pre-wrap;
+
+            line-height: 1.7;
+
+            font-size: 14px;
+
+            color: #1f2937;
         }
 
-        @media (max-width: 900px) {
-            .layout {
-                grid-template-columns: 1fr;
+        /* =====================================================
+           MCP TRACE
+        ===================================================== */
+
+        .trace-wrapper {
+
+            margin-top: 18px;
+
+            border: 1px solid #dbe2ea;
+
+            border-radius: 12px;
+
+            overflow: hidden;
+
+            background: #fafbfc;
+        }
+
+        .trace-header {
+
+            width: 100%;
+
+            border: none;
+
+            background: #f8fafc;
+
+            padding: 13px 15px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            cursor: pointer;
+
+            color: #1f2937;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            text-align: left;
+        }
+
+        .trace-header:hover {
+
+            background: #f1f5f9;
+        }
+
+        .trace-title {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+        }
+
+        .trace-icon {
+
+            width: 25px;
+
+            height: 25px;
+
+            border-radius: 7px;
+
+            background: #111827;
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 13px;
+        }
+
+        .trace-count {
+
+            color: #6b7280;
+
+            font-weight: 500;
+        }
+
+        .thinking-icon {
+
+            background: #4f46e5;
+        }
+
+        .thinking-step {
+
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 12px;
+
+            padding: 10px 0;
+
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .thinking-step:last-child {
+
+            border-bottom: none;
+        }
+
+        .thinking-number {
+
+            width: 25px;
+
+            height: 25px;
+
+            min-width: 25px;
+
+            border-radius: 50%;
+
+            background: #eef2ff;
+
+            color: #4338ca;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 11px;
+
+            font-weight: 800;
+        }
+
+        .thinking-text {
+
+            color: #374151;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+
+            padding-top: 2px;
+        }
+
+        .chevron {
+
+            transition: transform 0.2s;
+
+            font-size: 15px;
+        }
+
+        .trace-header.open .chevron {
+
+            transform: rotate(180deg);
+        }
+
+        .trace-body {
+
+            display: none;
+
+            padding: 14px;
+
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .trace-body.open {
+
+            display: block;
+        }
+
+        /* =====================================================
+           TRACE ITEM
+        ===================================================== */
+
+        .trace-item {
+
+            background: white;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 10px;
+
+            margin-bottom: 10px;
+
+            overflow: hidden;
+        }
+
+        .trace-item:last-child {
+
+            margin-bottom: 0;
+        }
+
+        .trace-item-header {
+
+            padding: 13px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 12px;
+        }
+
+        .trace-tool {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            min-width: 0;
+        }
+
+        .sequence {
+
+            width: 25px;
+
+            height: 25px;
+
+            border-radius: 50%;
+
+            background: #f3f4f6;
+
+            color: #374151;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            flex-shrink: 0;
+        }
+
+        .tool-name {
+
+            font-family:
+                ui-monospace,
+                SFMono-Regular,
+                Menlo,
+                Monaco,
+                Consolas,
+                monospace;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+
+            white-space: nowrap;
+        }
+
+        .status {
+
+            padding: 4px 8px;
+
+            border-radius: 999px;
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            letter-spacing: 0.3px;
+
+            flex-shrink: 0;
+        }
+
+        .status.success {
+
+            background: #dcfce7;
+
+            color: #166534;
+        }
+
+        .status.error {
+
+            background: #fee2e2;
+
+            color: #991b1b;
+        }
+
+        .status.called {
+
+            background: #fef3c7;
+
+            color: #92400e;
+        }
+
+        .trace-details {
+
+            border-top: 1px solid #f1f5f9;
+
+            padding: 14px;
+
+            display: grid;
+
+            gap: 12px;
+        }
+
+        .detail-row {
+
+            display: grid;
+
+            grid-template-columns:
+                130px
+                1fr;
+
+            gap: 15px;
+
+            font-size: 12px;
+        }
+
+        .detail-label {
+
+            color: #6b7280;
+
+            font-weight: 600;
+        }
+
+        .detail-value {
+
+            color: #111827;
+
+            min-width: 0;
+
+            word-break: break-word;
+        }
+
+        .service-badge {
+
+            display: inline-flex;
+
+            padding: 5px 8px;
+
+            border-radius: 7px;
+
+            background: #eff6ff;
+
+            color: #1d4ed8;
+
+            font-weight: 700;
+
+            font-size: 11px;
+        }
+
+        .code-box {
+
+            background: #111827;
+
+            color: #e5e7eb;
+
+            border-radius: 8px;
+
+            padding: 11px;
+
+            font-family:
+                ui-monospace,
+                SFMono-Regular,
+                Menlo,
+                Monaco,
+                Consolas,
+                monospace;
+
+            font-size: 11px;
+
+            line-height: 1.55;
+
+            max-height: 260px;
+
+            overflow: auto;
+
+            white-space: pre-wrap;
+
+            word-break: break-word;
+        }
+
+        /* =====================================================
+           LOADING
+        ===================================================== */
+
+        .loading {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            color: #6b7280;
+
+            font-size: 13px;
+        }
+
+        .loading-dots {
+
+            display: flex;
+
+            gap: 4px;
+        }
+
+        .loading-dots span {
+
+            width: 6px;
+
+            height: 6px;
+
+            border-radius: 50%;
+
+            background: #6b7280;
+
+            animation: bounce 1s infinite;
+        }
+
+        .loading-dots span:nth-child(2) {
+
+            animation-delay: 0.15s;
+        }
+
+        .loading-dots span:nth-child(3) {
+
+            animation-delay: 0.3s;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            80%,
+            100% {
+
+                transform: translateY(0);
             }
 
-            .sidebar {
+            40% {
+
+                transform: translateY(-5px);
+            }
+        }
+
+        /* =====================================================
+           INPUT
+        ===================================================== */
+
+        .input-area {
+
+            position: fixed;
+
+            bottom: 0;
+
+            left: 0;
+
+            right: 0;
+
+            padding: 18px 20px 22px;
+
+            background:
+                linear-gradient(
+                    to bottom,
+                    rgba(
+                        245,
+                        247,
+                        251,
+                        0
+                    ),
+                    #f5f7fb 35%
+                );
+
+            z-index: 5;
+        }
+
+        .input-wrapper {
+
+            max-width: 900px;
+
+            margin: 0 auto;
+
+            background: white;
+
+            border: 1px solid #d8dee7;
+
+            border-radius: 16px;
+
+            box-shadow:
+                0 8px 30px rgba(
+                    15,
+                    23,
+                    42,
+                    0.08
+                );
+
+            display: flex;
+
+            align-items: flex-end;
+
+            padding: 8px;
+        }
+
+        textarea {
+
+            flex: 1;
+
+            border: none;
+
+            outline: none;
+
+            resize: none;
+
+            padding: 12px;
+
+            min-height: 44px;
+
+            max-height: 140px;
+
+            font-family: inherit;
+
+            font-size: 14px;
+
+            color: #111827;
+
+            background: transparent;
+        }
+
+        textarea::placeholder {
+
+            color: #9ca3af;
+        }
+
+        .send-button {
+
+            width: 44px;
+
+            height: 44px;
+
+            border: none;
+
+            border-radius: 11px;
+
+            background: #111827;
+
+            color: white;
+
+            cursor: pointer;
+
+            font-size: 18px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            transition: 0.2s;
+        }
+
+        .send-button:hover {
+
+            background: #000;
+        }
+
+        .send-button:disabled {
+
+            opacity: 0.45;
+
+            cursor: not-allowed;
+        }
+
+        .input-hint {
+
+            max-width: 900px;
+
+            margin: 8px auto 0;
+
+            text-align: center;
+
+            color: #9ca3af;
+
+            font-size: 11px;
+        }
+
+        /* =====================================================
+           ERROR
+        ===================================================== */
+
+        .error-box {
+
+            padding: 13px;
+
+            background: #fef2f2;
+
+            border: 1px solid #fecaca;
+
+            color: #991b1b;
+
+            border-radius: 10px;
+
+            font-size: 13px;
+
+            white-space: pre-wrap;
+        }
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 700px) {
+
+            .header {
+
+                padding: 0 15px;
+            }
+
+            .brand-subtitle {
+
                 display: none;
             }
 
-            .dashboard {
-                grid-template-columns: 1fr;
+            .chat-container {
+
+                width: 94%;
+
+                padding-top: 20px;
             }
 
-            .main {
-                padding: 15px;
+            .welcome {
+
+                margin-top: 40px;
             }
+
+            .welcome h1 {
+
+                font-size: 27px;
+            }
+
+            .message-content {
+
+                max-width: 92%;
+            }
+
+            .detail-row {
+
+                grid-template-columns: 1fr;
+
+                gap: 4px;
+            }
+
         }
+/* ========================================================
+   CLAUDE MARKDOWN
+   ======================================================== */
+
+.markdown-body {
+    line-height: 1.7;
+    color: #1f2937;
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4 {
+    margin-top: 18px;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.markdown-body h1 {
+    font-size: 24px;
+}
+
+.markdown-body h2 {
+    font-size: 20px;
+}
+
+.markdown-body h3 {
+    font-size: 17px;
+}
+
+.markdown-body h4 {
+    font-size: 15px;
+}
+
+.markdown-body p {
+    margin: 8px 0;
+}
+
+.markdown-body ul,
+.markdown-body ol {
+    margin: 10px 0;
+    padding-left: 24px;
+}
+
+.markdown-body li {
+    margin: 5px 0;
+}
+
+.markdown-body strong {
+    font-weight: 700;
+}
+
+.markdown-body em {
+    font-style: italic;
+}
+
+.markdown-body code {
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: #f3f4f6;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+}
+
+.markdown-body pre {
+    margin: 12px 0;
+    padding: 14px;
+    overflow-x: auto;
+    border-radius: 8px;
+    background: #111827;
+    color: #f9fafb;
+}
+
+.markdown-body pre code {
+    padding: 0;
+    background: transparent;
+    color: inherit;
+}
+
+.markdown-body blockquote {
+    margin: 12px 0;
+    padding-left: 14px;
+    border-left: 3px solid #d1d5db;
+    color: #6b7280;
+}
+
+.markdown-body table {
+    width: 100%;
+    margin: 14px 0;
+    border-collapse: collapse;
+}
+
+.markdown-body th,
+.markdown-body td {
+    padding: 8px 10px;
+    border: 1px solid #e5e7eb;
+    text-align: left;
+}
+
+.markdown-body th {
+    font-weight: 700;
+    background: #f9fafb;
+}
     </style>
+<!-- Markdown rendering -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+<!-- HTML sanitization -->
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
 </head>
+
 
 <body>
 
-<header class="header">
+<div class="app">
 
-    <div class="logo">
-        <div class="aws-icon">AWS</div>
-        <span>NeauraBuild AI DevOps</span>
-    </div>
+    <!-- ======================================================
+         HEADER
+    ======================================================= -->
 
-    <div class="connection">
-        <span class="dot"></span>
-        AWS MCP Connected
-    </div>
+    <header class="header">
 
-</header>
+        <div class="brand">
 
-
-<div class="layout">
-
-    <!-- SIDEBAR -->
-
-    <aside class="sidebar">
-
-        <div class="section-title">
-            AWS Environment
-        </div>
-
-        <div class="health-card">
-
-            <div class="health-status status-medium">
-                MEDIUM
+            <div class="brand-logo">
+                NB
             </div>
 
-            <div class="health-subtitle">
-                Current infrastructure health
-            </div>
+            <div>
 
-        </div>
-
-
-        <div class="section-title">
-            Infrastructure
-        </div>
-
-        <div class="metric">
-
-            <div class="metric-header">
-                <span class="metric-name">EC2 Instances</span>
-                <span class="green">●</span>
-            </div>
-
-            <div class="metric-value">
-                2
-            </div>
-
-        </div>
-
-
-        <div class="metric">
-
-            <div class="metric-header">
-                <span class="metric-name">CloudWatch Alarms</span>
-                <span class="yellow">●</span>
-            </div>
-
-            <div class="metric-value">
-                0
-            </div>
-
-        </div>
-
-
-        <div class="metric">
-
-            <div class="metric-header">
-                <span class="metric-name">Security</span>
-                <span class="red">●</span>
-            </div>
-
-            <div class="metric-value red">
-                HIGH
-            </div>
-
-        </div>
-
-
-        <div class="metric">
-
-            <div class="metric-header">
-                <span class="metric-name">7-Day Cost</span>
-                <span class="green">●</span>
-            </div>
-
-            <div class="metric-value">
-                $0.00
-            </div>
-
-        </div>
-
-
-        <div class="region">
-            <strong>Region</strong><br>
-            Asia Pacific (Mumbai)<br>
-            <span>ap-south-1</span>
-        </div>
-
-    </aside>
-
-
-    <!-- MAIN -->
-
-    <main class="main">
-
-        <h1 class="page-title">
-            AWS Infrastructure Intelligence
-        </h1>
-
-        <p class="page-description">
-            Ask questions about your AWS infrastructure using natural language.
-        </p>
-
-
-        <!-- SUMMARY -->
-
-        <div class="dashboard">
-
-            <div class="summary-card">
-                <h3>COMPUTE</h3>
-                <div class="summary-number green">
-                    2 Running
-                </div>
-            </div>
-
-            <div class="summary-card">
-                <h3>MONITORING</h3>
-                <div class="summary-number yellow">
-                    0 Alarms
-                </div>
-            </div>
-
-            <div class="summary-card">
-                <h3>REGION</h3>
-                <div class="summary-number">
-                    Mumbai
-                </div>
-            </div>
-
-        </div>
-
-
-        <!-- CHAT -->
-
-        <section class="chat-container">
-
-            <div class="chat-header">
-
-                <div class="chat-title">
-                    AI DevOps Assistant
+                <div class="brand-name">
+                    NeauraBuild AI DevOps
                 </div>
 
-                <div class="ai-badge">
+                <div class="brand-subtitle">
                     Claude + AWS MCP
                 </div>
 
             </div>
 
-
-            <div id="messages" class="messages">
-
-                <div class="welcome">
-
-                    <h2>
-                        AWS DevOps Assistant
-                    </h2>
-
-                    <p>
-                        Ask me anything about your AWS infrastructure.
-                    </p>
-
-                </div>
-
-            </div>
+        </div>
 
 
-            <div class="input-area">
+        <div class="connection">
 
-                <div class="input-row">
+            <span
+                id="connectionDot"
+                class="connection-dot"
+            ></span>
 
-                    <input
-                        id="prompt"
-                        type="text"
-                        placeholder="Ask: Perform a complete AWS health check..."
-                        autocomplete="off"
-                    >
+            <span id="connectionText">
+                Connecting...
+            </span>
 
-                    <button id="send">
-                        Send
-                    </button>
+        </div>
 
-                </div>
+    </header>
 
-                <div class="hint">
-                    Read-only AWS access • MCP-powered infrastructure analysis
-                </div>
+
+    <!-- ======================================================
+         CHAT
+    ======================================================= -->
+
+    <main
+        id="chatContainer"
+        class="chat-container"
+    >
+
+        <section
+            id="welcome"
+            class="welcome"
+        >
+
+            <h1>
+                AI DevOps Assistant
+            </h1>
+
+            <p>
+                Ask questions about your AWS infrastructure,
+                monitoring, security, health and cost.
+            </p>
+
+
+            <div class="examples">
+
+                <button
+                    class="example"
+                    onclick="useExample(this)"
+                >
+                    Show my EC2 instances
+                </button>
+
+                <button
+                    class="example"
+                    onclick="useExample(this)"
+                >
+                    Give me CPU utilization
+                </button>
+
+                <button
+                    class="example"
+                    onclick="useExample(this)"
+                >
+                    Check CloudWatch alarms
+                </button>
+
+                <button
+                    class="example"
+                    onclick="useExample(this)"
+                >
+                    Give me AWS cost
+                </button>
+
+                <button
+                    class="example"
+                    onclick="useExample(this)"
+                >
+                    Perform a complete AWS health check
+                </button>
 
             </div>
 
@@ -572,157 +1234,1086 @@
 
     </main>
 
+
+    <!-- ======================================================
+         INPUT
+    ======================================================= -->
+
+    <div class="input-area">
+
+        <div class="input-wrapper">
+
+            <textarea
+                id="messageInput"
+                placeholder="Ask about your AWS infrastructure..."
+                rows="1"
+                onkeydown="handleKeyDown(event)"
+            ></textarea>
+
+
+            <button
+                id="sendButton"
+                class="send-button"
+                onclick="sendMessage()"
+                title="Send"
+            >
+                ↑
+            </button>
+
+        </div>
+
+
+        <div class="input-hint">
+
+            Enter to send · Shift + Enter for new line
+
+        </div>
+
+    </div>
+
 </div>
 
 
 <script>
 
-const API_URL = "http://127.0.0.1:8000/api/chat";
+    // ========================================================
+    // CONFIGURATION
+    // ========================================================
 
-const promptInput = document.getElementById("prompt");
-const sendButton = document.getElementById("send");
-const messages = document.getElementById("messages");
-
-
-function addMessage(type, content, error = false) {
-
-    const welcome = document.querySelector(".welcome");
-
-    if (welcome) {
-        welcome.remove();
-    }
-
-    const message = document.createElement("div");
-
-    message.className = `message ${type}`;
-
-    const label = document.createElement("div");
-
-    label.className = "message-label";
-
-    label.textContent =
-        type === "user"
-            ? "YOU"
-            : "NEAURABUILD AI";
-
-    const body = document.createElement("div");
-
-    body.className = "message-content";
-
-    if (error) {
-        body.classList.add("error");
-    }
-
-    body.textContent = content;
-
-    message.appendChild(label);
-    message.appendChild(body);
-
-    messages.appendChild(message);
-
-    messages.scrollTop = messages.scrollHeight;
-
-    return message;
-}
+    const API_URL = "http://127.0.0.1:8000";
 
 
-async function sendMessage() {
+    // ========================================================
+    // DOM
+    // ========================================================
 
-    const prompt = promptInput.value.trim();
-
-    if (!prompt) {
-        return;
-    }
-
-    addMessage("user", prompt);
-
-    promptInput.value = "";
-
-    sendButton.disabled = true;
-
-    const loadingMessage = addMessage(
-        "assistant",
-        "Analyzing AWS infrastructure..."
-    );
-
-    try {
-
-        const response = await fetch(API_URL, {
-
-            method: "POST",
-
-            headers: {
-                "Content-Type": "application/json"
-            },
-
-            body: JSON.stringify({
-                message: prompt
-            })
-
-        });
-
-
-        const data = await response.json();
-
-        loadingMessage.remove();
-
-
-        if (data.success) {
-
-            addMessage(
-                "assistant",
-                data.answer
-            );
-
-        } else {
-
-            addMessage(
-                "assistant",
-                "AI service error:\n\n" + data.error,
-                true
-            );
-
-        }
-
-    } catch (error) {
-
-        loadingMessage.remove();
-
-        addMessage(
-            "assistant",
-            "Unable to connect to the DevOps backend.\n\n" +
-            "Make sure FastAPI is running on port 8000.",
-            true
+    const chatContainer =
+        document.getElementById(
+            "chatContainer"
         );
 
-    } finally {
+    const welcome =
+        document.getElementById(
+            "welcome"
+        );
 
-        sendButton.disabled = false;
+    const input =
+        document.getElementById(
+            "messageInput"
+        );
 
-        promptInput.focus();
+    const sendButton =
+        document.getElementById(
+            "sendButton"
+        );
 
-    }
-}
+    const connectionDot =
+        document.getElementById(
+            "connectionDot"
+        );
+
+    const connectionText =
+        document.getElementById(
+            "connectionText"
+        );
 
 
-sendButton.addEventListener(
-    "click",
-    sendMessage
-);
+    // ========================================================
+    // INITIALIZE
+    // ========================================================
+
+    window.addEventListener(
+        "load",
+        () => {
+
+            checkBackend();
+
+            input.focus();
+
+        }
+    );
 
 
-promptInput.addEventListener(
-    "keydown",
-    function(event) {
+    // ========================================================
+    // BACKEND HEALTH
+    // ========================================================
 
-        if (event.key === "Enter") {
-            sendMessage();
+    async function checkBackend() {
+
+        try {
+
+            const response =
+                await fetch(
+                    `${API_URL}/api/health`
+                );
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Backend unavailable"
+                );
+
+            }
+
+            connectionDot.classList.remove(
+                "offline"
+            );
+
+            connectionText.textContent =
+                "Connected";
+
+        }
+
+        catch (error) {
+
+            connectionDot.classList.add(
+                "offline"
+            );
+
+            connectionText.textContent =
+                "Backend offline";
+
         }
 
     }
-);
+
+
+    // ========================================================
+    // EXAMPLE PROMPT
+    // ========================================================
+
+    function useExample(button) {
+
+        input.value =
+            button.textContent.trim();
+
+        input.focus();
+
+        autoResize();
+
+    }
+
+
+    // ========================================================
+    // KEYBOARD
+    // ========================================================
+
+    function handleKeyDown(event) {
+
+        if (
+            event.key === "Enter" &&
+            !event.shiftKey
+        ) {
+
+            event.preventDefault();
+
+            sendMessage();
+
+        }
+
+    }
+
+
+    // ========================================================
+    // AUTO RESIZE
+    // ========================================================
+
+    input.addEventListener(
+        "input",
+        autoResize
+    );
+
+
+    function autoResize() {
+
+        input.style.height = "auto";
+
+        input.style.height =
+            Math.min(
+                input.scrollHeight,
+                140
+            ) + "px";
+
+    }
+
+
+    // ========================================================
+    // ESCAPE HTML
+    // ========================================================
+
+    function escapeHtml(value) {
+
+        if (
+            value === null ||
+            value === undefined
+        ) {
+
+            return "";
+
+        }
+
+        return String(value)
+            .replace(
+                /&/g,
+                "&amp;"
+            )
+            .replace(
+                /</g,
+                "&lt;"
+            )
+            .replace(
+                />/g,
+                "&gt;"
+            )
+            .replace(
+                /"/g,
+                "&quot;"
+            )
+            .replace(
+                /'/g,
+                "&#039;"
+            );
+
+    }
+
+
+    // ========================================================
+    // FORMAT JSON
+    // ========================================================
+
+    function formatJSON(value) {
+
+        if (
+            value === null ||
+            value === undefined
+        ) {
+
+            return "";
+
+        }
+
+        if (
+            typeof value === "string"
+        ) {
+
+            try {
+
+                return JSON.stringify(
+                    JSON.parse(value),
+                    null,
+                    2
+                );
+
+            }
+
+            catch {
+
+                return value;
+
+            }
+
+        }
+
+        try {
+
+            return JSON.stringify(
+                value,
+                null,
+                2
+            );
+
+        }
+
+        catch {
+
+            return String(value);
+
+        }
+
+    }
+
+
+    // ========================================================
+    // ADD USER MESSAGE
+    // ========================================================
+
+    function addUserMessage(message) {
+
+        welcome.style.display = "none";
+
+        const wrapper =
+            document.createElement(
+                "div"
+            );
+
+        wrapper.className =
+            "message user";
+
+        wrapper.innerHTML = `
+
+            <div class="message-content">
+
+                ${escapeHtml(message)}
+
+            </div>
+
+        `;
+
+        chatContainer.appendChild(
+            wrapper
+        );
+
+        scrollToBottom();
+
+    }
+
+
+    // ========================================================
+    // LOADING MESSAGE
+    // ========================================================
+
+    function addLoadingMessage() {
+
+        const wrapper =
+            document.createElement(
+                "div"
+            );
+
+        wrapper.id =
+            "loadingMessage";
+
+        wrapper.className =
+            "message ai";
+
+        wrapper.innerHTML = `
+
+            <div class="message-content">
+
+                <div class="ai-label">
+
+                    <div class="ai-icon">
+                        AI
+                    </div>
+
+                    Claude is analyzing
+
+                </div>
+
+
+                <div class="loading">
+
+                    <div class="loading-dots">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                    </div>
+
+                    Calling MCP tools if required...
+
+                </div>
+
+            </div>
+
+        `;
+
+        chatContainer.appendChild(
+            wrapper
+        );
+
+        scrollToBottom();
+
+    }
+
+
+    // ========================================================
+    // REMOVE LOADING
+    // ========================================================
+
+    function removeLoadingMessage() {
+
+        const loading =
+            document.getElementById(
+                "loadingMessage"
+            );
+
+        if (loading) {
+
+            loading.remove();
+
+        }
+
+    }
+
+
+    // ========================================================
+    // MCP TRACE HTML
+    // ========================================================
+
+    // ========================================================
+    // CLAUDE DECISION SUMMARY HTML
+    // ========================================================
+
+    function buildThinkingHTML(thinkingSummary) {
+
+        if (
+            !thinkingSummary ||
+            thinkingSummary.length === 0
+        ) {
+            return "";
+        }
+
+
+        const steps =
+            thinkingSummary
+                .map(
+                    (step, index) => {
+
+                        return `
+
+                            <div class="thinking-step">
+
+                                <div class="thinking-number">
+                                    ${index + 1}
+                                </div>
+
+                                <div class="thinking-text">
+                                    ${escapeHtml(step)}
+                                </div>
+
+                            </div>
+
+                        `;
+
+                    }
+                )
+                .join("");
+
+
+        return `
+
+            <div class="trace-wrapper thinking-wrapper">
+
+                <button
+                    class="trace-header"
+                    onclick="toggleTrace(this)"
+                >
+
+                    <div class="trace-title">
+
+                        <div class="trace-icon thinking-icon">
+                            🧠
+                        </div>
+
+                        <span>
+                            What Claude did
+                        </span>
+
+                        <span class="trace-count">
+                            ${thinkingSummary.length}
+                            ${thinkingSummary.length === 1
+                                ? "step"
+                                : "steps"}
+                        </span>
+
+                    </div>
+
+
+                    <span class="chevron">
+                        ▼
+                    </span>
+
+                </button>
+
+
+                <div class="trace-body">
+
+                    ${steps}
+
+                </div>
+
+            </div>
+
+        `;
+    }
+
+
+    function buildTraceHTML(trace) {
+
+        if (
+            !trace ||
+            trace.length === 0
+        ) {
+
+            return "";
+
+        }
+
+
+        const items =
+            trace.map(
+                (item, index) => {
+
+                    const status =
+                        item.status ||
+                        "called";
+
+                    const input =
+                        formatJSON(
+                            item.input
+                        );
+
+                    const output =
+                        formatJSON(
+                            item.output
+                        );
+
+
+                    return `
+
+                        <div class="trace-item">
+
+                            <div class="trace-item-header">
+
+                                <div class="trace-tool">
+
+                                    <div class="sequence">
+                                        ${item.sequence || index + 1}
+                                    </div>
+
+                                    <div class="tool-name">
+                                        ${escapeHtml(
+                                            item.tool ||
+                                            "unknown_tool"
+                                        )}
+                                    </div>
+
+                                </div>
+
+
+                                <span
+                                    class="status ${escapeHtml(status)}"
+                                >
+                                    ${escapeHtml(
+                                        status.toUpperCase()
+                                    )}
+                                </span>
+
+                            </div>
+
+
+                            <div class="trace-details">
+
+                                <div class="detail-row">
+
+                                    <div class="detail-label">
+                                        MCP Server
+                                    </div>
+
+                                    <div class="detail-value">
+                                        ${escapeHtml(
+                                            item.server_display ||
+                                            "AWS MCP"
+                                        )}
+                                    </div>
+
+                                </div>
+
+
+                                <div class="detail-row">
+
+                                    <div class="detail-label">
+                                        MCP Tool
+                                    </div>
+
+                                    <div class="detail-value">
+                                        <strong>
+                                            ${escapeHtml(
+                                                item.tool ||
+                                                "Unknown"
+                                            )}
+                                        </strong>
+                                    </div>
+
+                                </div>
+
+
+                                <div class="detail-row">
+
+                                    <div class="detail-label">
+                                        AWS Service
+                                    </div>
+
+                                    <div class="detail-value">
+
+                                        <span class="service-badge">
+
+                                            ${escapeHtml(
+                                                item.aws_service ||
+                                                "AWS"
+                                            )}
+
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="detail-row">
+
+                                    <div class="detail-label">
+                                        AWS Operation
+                                    </div>
+
+                                    <div class="detail-value">
+                                        ${escapeHtml(
+                                            item.aws_operation ||
+                                            "MCP operation"
+                                        )}
+                                    </div>
+
+                                </div>
+
+
+                                <div class="detail-row">
+
+                                    <div class="detail-label">
+                                        Claude Input
+                                    </div>
+
+                                    <div class="detail-value">
+
+                                        <div class="code-box">
+                                            ${escapeHtml(
+                                                input || "{}"
+                                            )}
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="detail-row">
+
+                                    <div class="detail-label">
+                                        MCP Output
+                                    </div>
+
+                                    <div class="detail-value">
+
+                                        <div class="code-box">
+                                            ${escapeHtml(
+                                                output ||
+                                                "No output captured"
+                                            )}
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    `;
+
+                }
+            )
+            .join("");
+
+
+        return `
+
+            <div class="trace-wrapper">
+
+                <button
+                    class="trace-header"
+                    onclick="toggleTrace(this)"
+                >
+
+                    <div class="trace-title">
+
+                        <div class="trace-icon">
+                            🔧
+                        </div>
+
+                        <span>
+                            MCP Activity
+                        </span>
+
+                        <span class="trace-count">
+                            ${trace.length}
+                            ${trace.length === 1
+                                ? "tool"
+                                : "tools"}
+                        </span>
+
+                    </div>
+
+
+                    <span class="chevron">
+                        ▼
+                    </span>
+
+                </button>
+
+
+                <div class="trace-body">
+
+                    ${items}
+
+                </div>
+
+            </div>
+
+        `;
+
+    }
+
+
+    // ========================================================
+    // TOGGLE TRACE
+    // ========================================================
+
+    function toggleTrace(button) {
+
+        button.classList.toggle(
+            "open"
+        );
+
+        const body =
+            button.nextElementSibling;
+
+        body.classList.toggle(
+            "open"
+        );
+
+    }
+
+
+    // ========================================================
+    // ADD AI MESSAGE
+    // ========================================================
+
+    function addAIMessage(
+        answer,
+        thinkingSummary,
+        trace,
+        traceSummary
+    ) {
+
+        const wrapper =
+            document.createElement(
+                "div"
+            );
+
+        wrapper.className =
+            "message ai";
+
+
+        const toolCount =
+            trace
+                ? trace.length
+                : 0;
+
+
+        const thinkingHTML =
+            buildThinkingHTML(
+                thinkingSummary
+            );
+
+
+        const duration =
+            traceSummary &&
+            traceSummary.duration_ms
+                ? `${traceSummary.duration_ms} ms`
+                : "";
+
+
+        let traceHTML =
+            buildTraceHTML(
+                trace
+            );
+
+
+        if (traceHTML) {
+
+            // Add duration to the header
+            traceHTML =
+                traceHTML.replace(
+                    "</span>\n\n                        <span class=\"chevron\">",
+                    `</span>
+
+                        ${
+                            duration
+                                ? `<span class="trace-count">
+                                    ${escapeHtml(duration)}
+                                   </span>`
+                                : ""
+                        }
+
+                        <span class="chevron">`
+                );
+
+        }
+
+
+        wrapper.innerHTML = `
+
+            <div class="message-content">
+
+                <div class="ai-label">
+
+                    <div class="ai-icon">
+                        AI
+                    </div>
+
+                    Claude
+
+                </div>
+                <div class="answer markdown-body">
+    ${
+        DOMPurify.sanitize(
+            marked.parse(
+                answer ||
+                "Claude did not return a response."
+            )
+        )
+    }
+                </div>
+                  
+                
+                
+
+                ${
+                    thinkingHTML
+                }
+
+
+                ${
+                    traceHTML
+                }
+
+            </div>
+
+        `;
+
+
+        chatContainer.appendChild(
+            wrapper
+        );
+
+        scrollToBottom();
+
+    }
+
+
+    // ========================================================
+    // ERROR
+    // ========================================================
+
+    function addError(error) {
+
+        const wrapper =
+            document.createElement(
+                "div"
+            );
+
+        wrapper.className =
+            "message ai";
+
+        wrapper.innerHTML = `
+
+            <div class="message-content">
+
+                <div class="ai-label">
+
+                    <div class="ai-icon">
+                        !
+                    </div>
+
+                    Error
+
+                </div>
+
+
+                <div class="error-box">
+
+                    ${escapeHtml(error)}
+
+                </div>
+
+            </div>
+
+        `;
+
+        chatContainer.appendChild(
+            wrapper
+        );
+
+        scrollToBottom();
+
+    }
+
+
+    // ========================================================
+    // SEND MESSAGE
+    // ========================================================
+
+    async function sendMessage() {
+
+        const message =
+            input.value.trim();
+
+
+        if (!message) {
+
+            return;
+
+        }
+
+
+        // ----------------------------------------------------
+        // UI
+        // ----------------------------------------------------
+
+        addUserMessage(
+            message
+        );
+
+        input.value = "";
+
+        autoResize();
+
+        sendButton.disabled = true;
+
+        addLoadingMessage();
+
+
+        try {
+
+            // ------------------------------------------------
+            // REQUEST
+            // ------------------------------------------------
+
+            const response =
+                await fetch(
+                    `${API_URL}/api/chat`,
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            message: message
+                        })
+                    }
+                );
+
+
+            const data =
+                await response.json();
+
+
+            removeLoadingMessage();
+
+
+            if (
+                !response.ok ||
+                !data.success
+            ) {
+
+                throw new Error(
+                    data.error ||
+                    "Backend request failed."
+                );
+
+            }
+
+
+            // ------------------------------------------------
+            // SHOW RESPONSE
+            // ------------------------------------------------
+
+            addAIMessage(
+                data.answer,
+                data.thinking_summary,
+                data.mcp_trace,
+                data.trace_summary
+            );
+
+
+            // ------------------------------------------------
+            // UPDATE CONNECTION
+            // ------------------------------------------------
+
+            connectionDot.classList.remove(
+                "offline"
+            );
+
+            connectionText.textContent =
+                "Connected";
+
+        }
+
+        catch (error) {
+
+            removeLoadingMessage();
+
+            addError(
+                error.message
+            );
+
+            connectionDot.classList.add(
+                "offline"
+            );
+
+            connectionText.textContent =
+                "Connection error";
+
+        }
+
+        finally {
+
+            sendButton.disabled = false;
+
+            input.focus();
+
+        }
+
+    }
+
+
+    // ========================================================
+    // SCROLL
+    // ========================================================
+
+    function scrollToBottom() {
+
+        setTimeout(
+            () => {
+
+                window.scrollTo({
+                    top:
+                        document.body.scrollHeight,
+                    behavior: "smooth"
+                });
+
+            },
+            50
+        );
+
+    }
 
 </script>
 
 </body>
+
 </html>

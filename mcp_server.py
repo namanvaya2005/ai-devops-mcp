@@ -14,14 +14,19 @@ mcp = FastMCP("NeauraBuild AWS MCP")
 # AWS CONFIGURATION
 # ============================================================
 
-AWS_PROFILE = "neaura-mcp"
-AWS_REGION = "ap-south-1"
+import os
 
-session = boto3.Session(
-    profile_name=AWS_PROFILE,
-    region_name=AWS_REGION
-)
+AWS_PROFILE = os.getenv("AWS_PROFILE")
+AWS_REGION = os.getenv("AWS_DEFAULT_REGION", "ap-south-1")
 
+session_kwargs = {
+    "region_name": AWS_REGION
+}
+
+if AWS_PROFILE:
+    session_kwargs["profile_name"] = AWS_PROFILE
+
+session = boto3.Session(**session_kwargs)
 ec2 = session.client("ec2")
 cloudwatch = session.client("cloudwatch")
 cloudtrail = session.client("cloudtrail")
