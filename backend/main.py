@@ -3,6 +3,9 @@ import sys
 import json
 from datetime import datetime
 
+from fastapi.responses import FileResponse
+from pathlib import Path
+
 from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -39,7 +42,17 @@ app = FastAPI(
     description="AI-powered AWS infrastructure monitoring API",
     version="3.0.0"
 )
+# ============================================================
+# FRONTEND
+# ============================================================
 
+BASE_DIR = Path(__file__).resolve().parent.parent
+FRONTEND_FILE = BASE_DIR / "frontend" / "index.html"
+
+
+@app.get("/", include_in_schema=False)
+async def serve_frontend():
+    return FileResponse(FRONTEND_FILE)
 
 # ============================================================
 # CORS
